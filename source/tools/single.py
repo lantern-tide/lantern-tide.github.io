@@ -4,7 +4,7 @@ d=pathlib.Path(sys.argv[1]);r=lambda n:(d/n).read_text()
 b=lambda n:base64.b64encode((d/n).read_bytes()).decode()
 css=re.sub(r'url\(([\w-]+\.woff2)\)',lambda m:f'url(data:font/woff2;base64,{b(m[1])})',r('style.css'))
 js=re.sub(r'</(script)',r'<\\/\1',r('game.js'),flags=re.I).replace('<!--','<\\!--')
-h=r('index.html')
+h=re.sub(r'<meta property="og:image"[^>]*>\n','',r('index.html'))
 def sub(p,s):
     global h
     h,n=re.subn(p,lambda m:s,h);assert n==1,(p,n)
