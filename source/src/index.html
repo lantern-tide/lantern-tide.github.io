@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lantern Tide</title>
 <meta name="description" content="A puzzle game about wind and tide. Raise and lower the sea to bring paper lantern boats home.">
+<meta property="og:title" content="Lantern Tide">
+<meta property="og:image" content="thumbnail.jpg">
 <meta name="theme-color" content="#2b2347">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="view" aria-label="The island. Swipe to call a wind."></canvas>
@@ -17,21 +19,21 @@
 </header>
 <p id="say" role="status"></p>
 <div class="tide" role="group" aria-label="Tide">
-  <button id="up" data-move="up" aria-label="Raise the tide"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 11l6-6 6 6"/></svg></button>
+  <button id="up" data-move="up" aria-label="Raise the tide"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 11l6-6 6 6"/></svg><kbd aria-hidden="true">E</kbd></button>
   <div id="post" role="img"></div>
-  <button id="down" data-move="down" aria-label="Lower the tide"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 13l6 6 6-6"/></svg></button>
+  <button id="down" data-move="down" aria-label="Lower the tide"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 13l6 6 6-6"/></svg><kbd aria-hidden="true">Q</kbd></button>
   <span>Tide</span>
 </div>
 <div class="wind" role="group" aria-label="Wind">
   <button data-move="N" aria-label="Wind away from you"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 11l6-6 6 6"/></svg></button>
   <button data-move="W" aria-label="Wind to the left"><svg viewBox="0 0 24 24"><path d="M5 12h14M11 6l-6 6 6 6"/></svg></button>
-  <span>Wind</span>
+  <span>Wind<kbd aria-hidden="true">Arrow keys</kbd></span>
   <button data-move="E" aria-label="Wind to the right"><svg viewBox="0 0 24 24"><path d="M19 12H5M13 6l6 6-6 6"/></svg></button>
   <button data-move="S" aria-label="Wind towards you"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 13l6 6 6-6"/></svg></button>
 </div>
 <div class="tools">
   <p><b id="moves">0</b> moves<br>shortest <b id="par">0</b></p>
-  <div><button id="undo">Undo</button><button id="reset">Restart</button><button id="hint">Hint</button></div>
+  <div><button id="undo">Undo<kbd aria-hidden="true">Z</kbd></button><button id="reset">Restart<kbd aria-hidden="true">R</kbd></button><button id="hint">Hint<kbd aria-hidden="true">H</kbd></button></div>
 </div>
 <div id="won" role="dialog" aria-labelledby="won-title" hidden>
   <h2 id="won-title">Home</h2><p id="won-text"></p>
@@ -41,8 +43,8 @@
   <div class="sheet"><div class="bar"><h2>Lantern Tide</h2><button id="close">Close</button></div>
   <p>The wind moves everything that floats. The tide decides what floats. Bring each lantern boat to the ring in its colour.</p>
   <div id="levels"></div><p id="tally"></p>
-  <p class="keys">Keys: arrows for wind, E and Q for the tide, Z to undo, R to restart, H for a hint.</p></div>
+  <p class="keys">Keys: arrows for wind, E raises the tide, Q lowers it, Z to undo, R to restart, H for a hint.</p></div>
 </div>
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=2"></script>
 </body>
 </html>

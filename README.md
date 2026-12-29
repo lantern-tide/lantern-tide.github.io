@@ -3,7 +3,7 @@
 A puzzle game about wind and tide, for the browser. The wind moves everything that floats. The tide decides what floats. Bring each paper lantern boat home to the ring in its colour.
 
 - 30 levels in five chapters, all open from the start
-- Keys (arrows, E and Q, Z, R, H), buttons or swipes; works on phones
+- Keys (arrows for wind, E raises the tide, Q lowers it, Z, R, H), buttons or swipes; works on phones
 - A hint from any position, not only from the start: the game solves the puzzle from where you are
 - Nothing to install or sign up for. Progress stays in your browser.
 

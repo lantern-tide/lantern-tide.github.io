@@ -110,6 +110,8 @@ class Game {
       if (k === "z" || k === "u" || k === "Backspace") { e.preventDefault(); this.undo(); } else if (k === "r") this.reset(); else if (k === "h") this.hint(); else if (k === "n" && this.done) this.next();
       else if (KEYS[k] && !(k === " " && e.target.closest?.("button"))) { e.preventDefault(); this.push(KEYS[k]); }
     });
+    // A mouse click must not leave a button focused, or the space bar would press it again instead of raising the tide.
+    addEventListener("click", (e) => { if (e.detail) e.target.closest?.("button")?.blur(); });
     // Swipe the island to call a wind.
     let from = null; const view = $("view");
     view.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY]; this.sound.wake(); });
